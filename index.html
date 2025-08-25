@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact – Adnan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #0b0b0f;
+      --card: #12131a;
+      --text: #ffffff;
+      --sub: #9aa0a6;
+      --gradA: #ff00cc; /* hot pink */
+      --gradB: #3333ff; /* electric blue */
+      --gradC: #00ccff; /* cyan */
+      --gradD: #ff9900; /* vibrant orange */
+      --gradE: #00ff66; /* neon green */
+      --btnA: #7c3aed; /* purple */
+      --btnB: #4f46e5; /* indigo */
+      --neon-pink: #ff00cc;
+      --neon-blue: #00ccff;
+      --neon-purple: #9900ff;
+      --neon-orange: #ff9900;
+      --neon-green: #00ff66;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    html, body { height: 100%; overflow: hidden; }
+    
+    body {
+      margin: 0; 
+      background: radial-gradient(1200px 60% at 50% -10%, #1b1c27 0, transparent 60%), var(--bg);
+      color: var(--text); 
+      font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      display: grid; 
+      place-items: center; 
+      padding: 24px;
+      position: relative;
+    }
+    
+    /* Animated background elements */
+    .bg-blobs {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+    
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.2;
+      animation: float 15s infinite linear;
+    }
+    
+    .blob:nth-child(1) {
+      background: var(--neon-pink);
+      width: 500px;
+      height: 500px;
+      top: -200px;
+      left: -100px;
+      animation-duration: 25s;
+    }
+    
+    .blob:nth-child(2) {
+      background: var(--neon-blue);
+      width: 600px;
+      height: 600px;
+      bottom: -250px;
+      right: -150px;
+      animation-duration: 20s;
+      animation-delay: -5s;
+    }
+    
+    .blob:nth-child(3) {
+      background: var(--neon-purple);
+      width: 400px;
+      height: 400px;
+      top: 50%;
+      left: 70%;
+      animation-duration: 30s;
+      animation-delay: -10s;
+    }
+    
+    .blob:nth-child(4) {
+      background: var(--neon-orange);
+      width: 450px;
+      height: 450px;
+      top: 30%;
+      left: 10%;
+      animation-duration: 22s;
+      animation-delay: -7s;
+    }
+    
+    .blob:nth-child(5) {
+      background: var(--neon-green);
+      width: 550px;
+      height: 550px;
+      bottom: 30%;
+      right: 10%;
+      animation-duration: 28s;
+      animation-delay: -12s;
+    }
+    
+    .card-wrap {
+      position: relative; 
+      max-width: 640px; 
+      width: min(92vw, 640px);
+      perspective: 1000px;
+    }
+    
+    .border-grad {
+      position: absolute; 
+      inset: 0; 
+      border-radius: 26px; 
+      padding: 2px; 
+      background: linear-gradient(135deg, var(--gradA), var(--gradB), var(--gradC), var(--gradD), var(--gradE), var(--gradA)); 
+      background-size: 300% 300%;
+      filter: drop-shadow(0 10px 30px #0008);
+      animation: gradientShift 2s ease infinite, borderPulse 1.5s ease-in-out infinite, borderGlow 3s ease-in-out infinite;
+    }
+    
+    .card {
+      position: relative; 
+      z-index: 1; 
+      background: var(--card); 
+      border-radius: 24px; 
+      padding: 48px 28px;
+      backdrop-filter: blur(10px);
+      transform-style: preserve-3d;
+      transition: transform 0.5s ease;
+    }
+    
+    h1 {
+      margin: 0 0 28px; 
+      text-align: center; 
+      font-size: clamp(26px, 4vw, 40px); 
+      font-weight: 800; 
+      letter-spacing: .3px;
+      background: linear-gradient(135deg, var(--gradA), var(--gradB), var(--gradC), var(--gradD), var(--gradE));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textShine 4s ease-in-out infinite, textPulse 2s ease-in-out infinite;
+      text-shadow: 0 0 10px rgba(255, 0, 204, 0.3);
+    }
+    
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%; 
+      text-align: center; 
+      text-decoration: none; 
+      color: var(--text);
+      font-weight: 600; 
+      font-size: clamp(16px, 2.6vw, 20px);
+      padding: 18px 20px; 
+      margin: 16px auto; 
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--btnA), var(--btnB));
+      box-shadow: 0 10px 20px #0006, inset 0 1px 0 #ffffff22;
+      transition: transform 0.3s ease, filter 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: 0.5s;
+      z-index: -1;
+    }
+    
+    .btn:hover::before {
+      left: 100%;
+    }
+    
+    .btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--gradA), var(--gradB), var(--gradC), var(--gradD));
+      opacity: 0;
+      z-index: -2;
+      transition: opacity 0.3s ease;
+    }
+    
+    .btn:hover::after {
+      opacity: 1;
+    }
+    
+    .btn:focus-visible { outline: 3px solid #ffffff55; outline-offset: 3px; }
+    
+    .btn:hover {
+      transform: translateY(-5px) scale(1.02); 
+      filter: saturate(1.5) brightness(1.1);
+      box-shadow: 0 15px 30px #0009, inset 0 1px 0 #ffffff44, 0 0 15px rgba(124, 58, 237, 0.6);
+    }
+    
+    .btn:active { 
+      transform: translateY(0) scale(1); 
+      box-shadow: 0 5px 15px #0006, inset 0 1px 0 #ffffff22;
+    }
+    
+    .btn-telegram {
+      background: linear-gradient(135deg, #0088cc, #34b7f1);
+    }
+    
+    .btn-facebook {
+      background: linear-gradient(135deg, #1877f2, #3b5998);
+    }
+    
+    .btn-facebook-page {
+      background: linear-gradient(135deg, #1877f2, #8b9dc3);
+    }
+    
+    .btn-tiktok {
+      background: linear-gradient(135deg, #000000, #fe2c55, #25f4ee);
+      background-size: 200% 200%;
+      animation: gradientShift 3s ease infinite;
+    }
+    
+    .username-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0 24px;
+      position: relative;
+    }
+    
+    .username {
+      color: var(--sub);
+      font-size: 14px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    
+    .username.hidden {
+      filter: blur(5px);
+    }
+    
+    .username-toggle {
+      margin-left: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+    
+    .username-toggle:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.1);
+    }
+    
+    .subline {
+      margin-top: 6px; 
+      text-align: center; 
+      color: var(--sub); 
+      font-size: 14px;
+      animation: fadeInOut 3s ease-in-out infinite;
+    }
+    
+    footer {
+      margin-top: 28px; 
+      text-align: center; 
+      color: #c9ced6; 
+      opacity: .75; 
+      font-size: 13px;
+    }
+    
+    footer a { color: #c9ced6; }
+    
+    /* Corner glow animation */
+    .card-wrap::before {
+      content: ""; 
+      position: absolute; 
+      inset: -6px; 
+      border-radius: 30px; 
+      background: conic-gradient(from 0deg at 50% 50%, var(--gradA), var(--gradB), var(--gradC), var(--gradD), var(--gradE), var(--gradA)); 
+      filter: blur(24px) opacity(.5); 
+      z-index: 0; 
+      animation: spin 3s linear infinite;
+    }
+    
+    /* Particles */
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .particle {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0;
+      animation: particleFloat 15s infinite linear;
+    }
+    
+    /* Keyframes for animations */
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    @keyframes borderPulse {
+      0% { opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { opacity: 0.6; }
+    }
+    
+    @keyframes borderGlow {
+      0% { box-shadow: 0 0 10px rgba(255, 0, 204, 0.5); }
+      25% { box-shadow: 0 0 15px rgba(51, 51, 255, 0.7); }
+      50% { box-shadow: 0 0 20px rgba(0, 204, 255, 0.8); }
+      75% { box-shadow: 0 0 15px rgba(255, 153, 0, 0.7); }
+      100% { box-shadow: 0 0 10px rgba(0, 255, 102, 0.5); }
+    }
+    
+    @keyframes textShine {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    @keyframes textPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+    
+    @keyframes fadeInOut {
+      0% { opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { opacity: 0.6; }
+    }
+    
+    @keyframes float {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-20px, 20px) rotate(5deg); }
+      50% { transform: translate(0, 40px) rotate(0deg); }
+      75% { transform: translate(20px, 20px) rotate(-5deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+    
+    @keyframes particleFloat {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) translateX(100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    /* Button specific animations */
+    @keyframes btnPulse {
+      0% { box-shadow: 0 0 5px rgba(124, 58, 237, 0.5); }
+      50% { box-shadow: 0 0 20px rgba(124, 58, 237, 0.8); }
+      100% { box-shadow: 0 0 5px rgba(124, 58, 237, 0.5); }
+    }
+    
+    /* Media query for reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-blobs">
+    <div class="blob"></div>
+    <div class="blob"></div>
+    <div class="blob"></div>
+    <div class="blob"></div>
+    <div class="blob"></div>
+  </div>
+  
+  <div class="particles" id="particles"></div>
+  
+  <div class="card-wrap">
+    <div class="border-grad"></div>
+    <main class="card">
+      <h1>Contact Me</h1>
+      
+      <!-- Telegram: handle and DM link -->
+      <a class="btn btn-telegram" href="https://t.me/H4X_ADNAN_LR" target="_blank" rel="noopener">
+        <i class="fab fa-telegram"></i>
+        Message me on Telegram
+      </a>
+      <div class="username-container">
+        <div class="username hidden" id="telegram-username">@H4X_ADNAN_LR</div>
+        <button class="username-toggle" id="username-toggle">
+          <i class="fas fa-eye"></i>
+        </button>
+      </div>
+
+      <!-- Facebook profile -->
+      <a class="btn btn-facebook" href="https://www.facebook.com/share/1FdZGsGyvQ/" target="_blank" rel="noopener">
+        <i class="fab fa-facebook"></i>
+        Visit My Facebook
+      </a>
+
+      <!-- Facebook page -->
+      <a class="btn btn-facebook-page" href="https://www.facebook.com/share/14JRq4ejW6B/" target="_blank" rel="noopener">
+        <i class="fab fa-facebook"></i>
+        Visit My Facebook Page
+      </a>
+
+      <!-- TikTok -->
+      <a class="btn btn-tiktok" href="https://www.tiktok.com/@adnan_zxy" target="_blank" rel="noopener">
+        <i class="fab fa-tiktok"></i>
+        Visit My TikTok
+      </a>
+
+      <footer>© <span id="y"></span> Adnan — All rights reserved</footer>
+    </main>
+  </div>
+  
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    
+    // Create particles
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 80;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        // Random properties
+        const size = Math.random() * 4 + 1;
+        const posX = Math.random() * 100;
+        const delay = Math.random() * 15;
+        const duration = 15 + Math.random() * 10;
+        
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${posX}vw`;
+        particle.style.top = `100vh`;
+        particle.style.animationDelay = `${delay}s`;
+        particle.style.animationDuration = `${duration}s`;
+        
+        // Random color from gradient colors
+        const colors = ['#ff00cc', '#3333ff', '#00ccff', '#9900ff', '#ff9900', '#00ff66'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        particle.style.background = color;
+        
+        particlesContainer.appendChild(particle);
+      }
+    }
+    
+    // Add hover tilt effect to card
+    const card = document.querySelector('.card');
+    
+    document.addEventListener('mousemove', (e) => {
+      if (!card) return;
+      
+      const x = e.clientX;
+      const y = e.clientY;
+      
+      const middleX = window.innerWidth / 2;
+      const middleY = window.innerHeight / 2;
+      
+      const offsetX = ((x - middleX) / middleX) * 5;
+      const offsetY = ((y - middleY) / middleY) * 5;
+      
+      card.style.transform = `rotateY(${offsetX}deg) rotateX(${-offsetY}deg)`;
+    });
+    
+    // Telegram username toggle functionality
+    const username = document.getElementById('telegram-username');
+    const toggleBtn = document.getElementById('username-toggle');
+    let isUsernameVisible = false;
+    
+    toggleBtn.addEventListener('click', () => {
+      isUsernameVisible = !isUsernameVisible;
+      
+      if (isUsernameVisible) {
+        username.classList.remove('hidden');
+        toggleBtn.innerHTML = '<i class="fas fa-eye-slash"></i>';
+      } else {
+        username.classList.add('hidden');
+        toggleBtn.innerHTML = '<i class="fas fa-eye"></i>';
+      }
+    });
+    
+    // Initialize particles and effects when page loads
+    window.addEventListener('load', () => {
+      createParticles();
+      // Add background-size to h1 for gradient animation
+      document.querySelector('h1').style.backgroundSize = '200% auto';
+    });
+  </script>
+</body>
+</html>
